@@ -30,7 +30,8 @@ import org.springframework.test.web.reactive.server.WebTestClient;
 @AutoConfigureWebTestClient
 public abstract class IntegrationTestSupport {
 
-	private static final List<String> TABLES = List.of("alert_events", "usage_daily", "request_logs",
+	/** Every table, children first, so they can be emptied without breaking foreign keys. */
+	public static final List<String> TABLES = List.of("alert_events", "usage_daily", "request_logs",
 			"api_key_providers", "api_keys", "provider_models", "providers", "app_settings", "admin_users");
 
 	/** Client without login (proxy calls, login endpoints). */
