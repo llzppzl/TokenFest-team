@@ -11,6 +11,8 @@ import com.tokenfest.gateway.domain.ProviderModel;
 import com.tokenfest.gateway.domain.ProviderType;
 import com.tokenfest.gateway.domain.RequestLog;
 import com.tokenfest.gateway.domain.UsageDaily;
+import com.tokenfest.gateway.support.IntegrationTestSupport;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -46,6 +48,16 @@ class RepositoryTests {
 
 	@Autowired
 	private AlertEventRepository alerts;
+
+	/**
+	 * This test shares the in-memory database with the integration tests, which leave their last
+	 * test's rows behind. Start from empty tables; the test's transaction rolls the deletes back.
+	 */
+	@BeforeEach
+	void startFromEmptyTables() {
+		IntegrationTestSupport.TABLES
+			.forEach(table -> em.getEntityManager().createNativeQuery("DELETE FROM " + table).executeUpdate());
+	}
 
 	@Test
 	void savesProviderWithModels() {
